@@ -26,13 +26,8 @@
   "id": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "window-controls-overlay",
-    "standalone"
-  ],
   "theme_color": "#1d232a",
   "background_color": "#1d232a",
   "dir": "ltr",
-  "lang": "en",
-  "orientation": "portrait"
+  "lang": "en"
 }

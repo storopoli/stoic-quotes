@@ -73,7 +73,7 @@ describe("formatCitation", () => {
         author: "Marcus Aurelius",
         work: "Meditations",
         locator: "4.3",
-        translator: "Gregory Hays",
+        translator: "George Long",
         url: "https://example.org/meditations",
       }),
       "Meditations 4.3",

@@ -22,12 +22,12 @@ fields:
 
 ```json
 {
-  "text": "Waste no more time arguing what a good man should be. Be one.",
+  "text": "Put an end once for all to this discussion of what a good man should be, and be one.",
   "author": "Marcus Aurelius",
   "work": "Meditations",
   "locator": "10.16",
-  "translator": "Gregory Hays",
-  "url": "https://example.org/meditations-10-16"
+  "translator": "C. R. Haines",
+  "url": "https://archive.org/details/communingswithhi00marc"
 }
 ```
 

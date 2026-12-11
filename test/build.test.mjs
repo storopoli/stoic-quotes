@@ -52,7 +52,7 @@ describe("build helpers", () => {
         author: "Marcus Aurelius",
         work: "Meditations",
         locator: "4.3",
-        translator: "Gregory Hays",
+        translator: "George Long",
         url: "https://example.org",
       },
     ]);
