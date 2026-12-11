@@ -1,10 +1,19 @@
 {
+  "name": "stoic-quotes",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
-    "build:css": "tailwindcss -i styles/tailwind.css -o assets/main.css --minify"
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
-    "daisyui": "^5.8.3",
     "tailwindcss": "^4.3.5"
   }
 }
