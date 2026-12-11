@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stoic Quotes">
+  <rect width="64" height="64" rx="12" fill="#15191e" />
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none" stroke="#826ba8" stroke-width="2" />
+  <polygon points="32,12 52,22 12,22" fill="#826ba8" />
+  <rect x="14" y="24" width="36" height="4" rx="1" fill="#ffffff" />
+  <rect x="16" y="28" width="6" height="18" fill="#ffffff" />
+  <rect x="29" y="28" width="6" height="18" fill="#ffffff" />
+  <rect x="42" y="28" width="6" height="18" fill="#ffffff" />
+  <rect x="14" y="46" width="36" height="4" rx="1" fill="#ffffff" />
+  <rect x="10" y="50" width="44" height="4" rx="1" fill="#826ba8" />
+</svg>

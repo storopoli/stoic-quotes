@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Stoic Quotes</title>
+    <meta
+      name="description"
+      content="Random quotes from Stoic philosophers — Marcus Aurelius, Seneca, Epictetus, and Zeno."
+    />
+    <meta name="theme-color" content="#1d232a" />
+    <meta name="apple-mobile-web-app-title" content="Stoic Quotes" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Stoic Quotes" />
+    <meta
+      property="og:description"
+      content="Random quotes from Stoic philosophers — Marcus Aurelius, Seneca, Epictetus, and Zeno."
+    />
+    <meta property="og:url" content="https://stoic.storopoli.com/" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <style>
+      html {
+        background: #1d232a;
+        color: #fff;
+        color-scheme: dark;
+      }
+    </style>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap"
+    />
+    <noscript>
+      <style>
+        #refresh-btn {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <script src="./app.js"></script>
+  </head>
+  <body>
+    <main
+      class="min-h-screen flex flex-col items-center justify-center text-white"
+    >
+      <h1 class="sr-only">Stoic Quotes</h1>
+
+      <div
+        class="flex flex-col border border-accent bg-base-300 shadow-2xl mx-4 p-10 rounded-lg"
+      >
+        <figure
+          id="quote"
+          aria-live="polite"
+          aria-atomic="true"
+          class="text-center"
+        >
+          <blockquote class="text-2xl font-semibold md:text-4xl">
+            <p id="quote-text">{{FALLBACK_TEXT}}</p>
+          </blockquote>
+          <figcaption class="mt-4 text-right">
+            <p id="quote-author" class="text-xl italic">{{FALLBACK_AUTHOR}}</p>
+            <p
+              id="quote-citation"
+              class="mt-1 text-sm text-white/70"{{FALLBACK_CITATION_ATTR}}
+            >{{FALLBACK_CITATION}}</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <button
+        id="refresh-btn"
+        type="button"
+        aria-label="Show another quote"
+        class="mt-10 inline-flex h-10 items-center justify-center rounded-sm border border-accent bg-base-300 px-4 text-white shadow-sm cursor-pointer hover:bg-accent/20 motion-safe:transition-colors motion-safe:active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          class="w-6 h-6 text-white"
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
+          />
+        </svg>
+      </button>
+
+      <a
+        class="mt-10 inline-flex items-center gap-1 rounded-sm hover:text-accent motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        href="https://github.com/storopoli/stoic-quotes"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          class="w-8 h-8"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.014-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.532 1.03 1.532 1.03.891 1.529 2.341 1.088 2.912.833.091-.646.349-1.086.635-1.337-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.03-2.682-.103-.253-.447-1.27.098-2.646 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 7.07c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.026 2.747-1.026.547 1.376.203 2.394.1 2.646.64.699 1.028 1.591 1.028 2.682 0 3.841-2.337 4.687-4.565 4.934.359.31.678.92.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48A10.017 10.017 0 0022 12C22 6.477 17.523 2 12 2z"
+          />
+        </svg>
+        <span>storopoli/stoic-quotes</span>
+        <span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    </main>
+    <script>
+      if (typeof window.__stoicInit === "function") {
+        window.__stoicInit();
+      }
+    </script>
+  </body>
+</html>

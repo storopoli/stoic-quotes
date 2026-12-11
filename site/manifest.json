@@ -1,0 +1,38 @@
+{
+  "name": "Stoic Quotes",
+  "short_name": "Stoic Quotes",
+  "description": "Random quotes from Stoic philosophers.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512-maskable.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ],
+  "start_url": "./",
+  "id": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "theme_color": "#1d232a",
+  "background_color": "#1d232a",
+  "dir": "ltr",
+  "lang": "en",
+  "orientation": "portrait"
+}
