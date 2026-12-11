@@ -7,6 +7,15 @@ updates:
     # Cooldown
     cooldown:
       default-days: 14
+    # One batched PR for all action bumps
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
   - package-ecosystem: "cargo"
     directory: "/"
     schedule:
@@ -14,6 +23,20 @@ updates:
     # Cooldown
     cooldown:
       default-days: 14
+    groups:
+      # Dioxus bumps also need `DIOXUS_VERSION` in `gh-pages.yml` updated,
+      # so they get a PR of their own.
+      dioxus:
+        patterns:
+          - "dioxus*"
+      # One batched PR for everything else
+      cargo:
+        patterns:
+          - "*"
+      cargo-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
   - package-ecosystem: "nix"
     directory: "/"
     schedule:
