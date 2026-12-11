@@ -18,3 +18,33 @@
     font-family: var(--font-sans);
   }
 }
+
+/*
+ * The stage holds the visible quote card and, stacked in the same grid cell, a
+ * hidden copy of the card for every quote (added by app.js). That makes the
+ * stage as tall as the tallest quote, so the refresh button below it stays in
+ * place when the quote changes.
+ */
+.quote-stage {
+  display: grid;
+  align-items: center;
+}
+
+.quote-stage > *,
+.quote-sizers > * {
+  grid-area: 1 / 1;
+}
+
+/*
+ * The reserved height stops short of pushing the controls (11rem with a little
+ * room to spare) off a small screen. A quote taller than that still grows the
+ * stage, because the visible card shares the cell.
+ */
+.quote-sizers {
+  display: grid;
+  visibility: hidden;
+  overflow: hidden;
+  pointer-events: none;
+  max-height: calc(100vh - 11rem);
+  max-height: calc(100svh - 11rem);
+}

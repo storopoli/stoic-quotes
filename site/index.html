@@ -49,26 +49,29 @@
     >
       <h1 class="sr-only">Stoic Quotes</h1>
 
-      <div
-        class="flex flex-col border border-accent bg-base-300 shadow-2xl mx-4 p-10 rounded-lg"
-      >
-        <figure
-          id="quote"
-          aria-live="polite"
-          aria-atomic="true"
-          class="text-center"
+      <div id="quote-stage" class="quote-stage">
+        <div
+          id="quote-card"
+          class="flex flex-col justify-self-center border border-accent bg-base-300 shadow-2xl mx-4 p-10 rounded-lg"
         >
-          <blockquote class="text-2xl font-semibold md:text-4xl">
-            <p id="quote-text">{{FALLBACK_TEXT}}</p>
-          </blockquote>
-          <figcaption class="mt-4 text-right">
-            <p id="quote-author" class="text-xl italic">{{FALLBACK_AUTHOR}}</p>
-            <p
-              id="quote-citation"
-              class="mt-1 text-sm text-white/70"{{FALLBACK_CITATION_ATTR}}
-            >{{FALLBACK_CITATION}}</p>
-          </figcaption>
-        </figure>
+          <figure
+            id="quote"
+            aria-live="polite"
+            aria-atomic="true"
+            class="text-center"
+          >
+            <blockquote class="text-2xl font-semibold md:text-4xl">
+              <p id="quote-text">{{FALLBACK_TEXT}}</p>
+            </blockquote>
+            <figcaption class="mt-4 text-right">
+              <p id="quote-author" class="text-xl italic">{{FALLBACK_AUTHOR}}</p>
+              <p
+                id="quote-citation"
+                class="mt-1 text-sm text-white/70"{{FALLBACK_CITATION_ATTR}}
+              >{{FALLBACK_CITATION}}</p>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
       <button
