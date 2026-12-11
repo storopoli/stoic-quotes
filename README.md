@@ -3,10 +3,11 @@
 [![CC0](https://img.shields.io/badge/License-CC0-lightgrey.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 [![MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg)](https://opensource.org/license/mit/)
 
-A static web page and installable PWA that displays a random quote from Stoic
-philosophy, live at [stoic.storopoli.com](https://stoic.storopoli.com). Built
-with plain HTML, vanilla JavaScript, and [Tailwind CSS](https://tailwindcss.com/)
-using the [Satoshi](https://www.fontshare.com/fonts/satoshi) typeface.
+A static web page and installable PWA that displays a random quote from a
+short, curated roster of Stoic quotes, live at
+[stoic.storopoli.com](https://stoic.storopoli.com). Built with plain HTML,
+vanilla JavaScript, and [Tailwind CSS](https://tailwindcss.com/) using the
+[Satoshi](https://www.fontshare.com/fonts/satoshi) typeface.
 
 <!-- markdownlint-disable MD033 -->
 <div align="center">
@@ -14,11 +15,35 @@ using the [Satoshi](https://www.fontshare.com/fonts/satoshi) typeface.
 </div>
 <!-- markdownlint-enable MD033 -->
 
+## Curation
+
+This is a small, curated roster, not a compendium. A quote stays only if it is
+short enough to read in one glance, makes sense without its context, and is
+worth stopping for. Cutting a weak quote is as welcome as adding a strong one.
+
+Every quote is checked against its primary source:
+
+- **Authors**: mostly Marcus Aurelius, Epictetus, and Seneca, plus the
+  occasional line from another Stoic. A saying that survives only through a
+  later writer is cited through that writer (for example, Zeno through
+  Diogenes Laertius).
+- **Wording**: a public-domain translation is used verbatim when it reads well
+  in modern English. "Public domain" here means published before 1931, so in
+  the public domain in the United States. Excerpts may start or stop
+  mid-sentence, but words are never changed.
+- **Own translations**: when no public-domain translation reads well, the quote
+  is translated afresh from the Greek or Latin for this project and marked
+  `Own translation from the Greek` or `Own translation from the Latin`. These
+  aim to be faithful first, so a few differ from the wording made popular by
+  modern copyrighted translations: *Meditations* 7.59 reads "Dig within", as
+  the Greek does, not "Look within".
+- **Left out**: lines that cannot be traced to a Stoic text, however widely
+  they are shared, and wording taken from translations still in copyright.
+
 ## Quotes and data format
 
 All quotes are stored in [`data/quotes.json`](data/quotes.json) as a JSON array
-of objects. Each entry has two required fields and up to four optional citation
-fields:
+of objects:
 
 ```json
 {
@@ -26,24 +51,29 @@ fields:
   "author": "Marcus Aurelius",
   "work": "Meditations",
   "locator": "10.16",
-  "translator": "C. R. Haines",
+  "translator": "C. R. Haines (1916)",
   "url": "https://archive.org/details/communingswithhi00marc"
 }
 ```
 
-- `text` (required): non-empty, trimmed quote text.
-- `author` (required): non-empty, trimmed author name.
-- `work`, `locator`, `translator`, `url` (optional strings): primary-source
-  citation metadata. When `work` is present, the site displays `work` (and
-  `locator`, if present) discreetly below the author.
+- `text`: the quote, at most 35 words.
+- `author`: who said it.
+- `work` and `locator`: where it is found, such as `Meditations` and `10.16`.
+  The site shows both below the author.
+- `translator`: the translator and the year of publication, or one of the two
+  own-translation labels above.
+- `url`: where the wording can be checked. For a public-domain translation this
+  is that translation; for an own translation it is the Greek or Latin text.
+
+`npm test` checks that every entry has all six fields, stays within the length
+limit, and that the file has no duplicates or invisible characters.
 
 ## Proposing a quote
 
-To propose a new quote or fix an existing attribution, open a pull request
-editing `data/quotes.json` (or open an issue). Include the primary source
-(`work` and `locator`, plus `translator` and `url` if available) so the text
-and attribution can be checked against the original work, and run `npm test`
-before submitting.
+To propose a quote, fix an attribution, or suggest a cut, open a pull request
+editing `data/quotes.json` (or open an issue). Fill in all six fields so the
+text and attribution can be checked against the original work, and run
+`npm test` before submitting.
 
 ## Development
 
