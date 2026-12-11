@@ -16,7 +16,7 @@ updates:
         applies-to: security-updates
         patterns:
           - "*"
-  - package-ecosystem: "cargo"
+  - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "monthly"
@@ -24,23 +24,10 @@ updates:
     cooldown:
       default-days: 14
     groups:
-      # Dioxus bumps also need `DIOXUS_VERSION` in `gh-pages.yml` updated,
-      # so they get a PR of their own.
-      dioxus:
-        patterns:
-          - "dioxus*"
-      # One batched PR for everything else
-      cargo:
+      npm:
         patterns:
           - "*"
-      cargo-security:
+      npm-security:
         applies-to: security-updates
         patterns:
           - "*"
-  - package-ecosystem: "nix"
-    directory: "/"
-    schedule:
-      interval: "monthly"
-    # Cooldown
-    cooldown:
-      default-days: 14

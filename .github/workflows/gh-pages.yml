@@ -1,17 +1,17 @@
 name: GitHub Pages
 
-env:
-  CARGO_TERM_COLOR: always
-  DIOXUS_VERSION: 0.7.10
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 permissions: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -25,29 +25,33 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Rust toolchain
-        run: rustup toolchain install
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
 
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Install Dioxus
-        run: cargo install --locked dioxus-cli@${{ env.DIOXUS_VERSION }}
+      - name: Run tests
+        run: npm test
 
-      - name: Build app
-        run: dx bundle --release
+      - name: Build site
+        run: npm run build
 
       - name: Upload static files as artifact
         id: upload-artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: dist/public
+          path: dist
 
   deploy:
     name: Deploy
     permissions:
       id-token: write
       pages: write
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

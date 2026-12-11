@@ -1,8 +1,5 @@
 name: CI
 
-env:
-  CARGO_TERM_COLOR: always
-
 on:
   push:
     branches:
@@ -23,57 +20,17 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Install Rust toolchain
-        run: rustup toolchain install
-
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-
-      - name: Check
-        run: cargo clippy --all-targets --all-features -- -D warnings
-
-      - name: rustfmt
-        run: cargo fmt --all --check
-
-  check-docs:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          persist-credentials: false
+          node-version-file: .nvmrc
+          cache: npm
 
-      - name: Install Rust toolchain
-        run: rustup toolchain install
-
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-
-      - name: cargo doc
-        env:
-          RUSTDOCFLAGS: "-D rustdoc::all -A rustdoc::private-doc-tests"
-        run: cargo doc --all-features --no-deps
-
-  test-versions:
-    needs: check
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    strategy:
-      matrix:
-        rust: [stable, beta]
-    env:
-      RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Install Rust toolchain
-        run: rustup toolchain install ${{ matrix.rust }} --profile minimal --no-self-update
-
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install dependencies
+        run: npm ci
 
       - name: Run tests
-        run: cargo test --all-features --all-targets
+        run: npm test
+
+      - name: Build site
+        run: npm run build
