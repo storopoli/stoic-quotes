@@ -1,21 +1,24 @@
 {
   description = "Stoic Quotes";
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        flake-utils.follows = "flake-utils";
       };
-
     };
 
     flake-utils.url = "github:numtide/flake-utils";
 
-    pre-commit-hooks.url = "github:cachix/pre-commit-hooks.nix";
+    pre-commit-hooks = {
+      url = "github:cachix/pre-commit-hooks.nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+      };
+    };
   };
 
   outputs =
@@ -36,11 +39,9 @@
         pkgs = import nixpkgs { inherit system overlays; };
         pkgs-unstable = import nixpkgs-unstable { inherit system overlays; };
 
-        rust = pkgs.rust-bin.stable."1.87.0".default.override {
-          targets = [ "wasm32-unknown-unknown" ];
-        };
+        rust = pkgs.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml;
 
-        package_version = "0.6.1";
+        package_version = (builtins.fromTOML (builtins.readFile ./Cargo.toml)).package.version;
 
         buildInputs = with pkgs; [
           bashInteractive
@@ -60,7 +61,7 @@
               typos.enable = true;
               rustfmt.enable = true;
               clippy.enable = true;
-              nixfmt-rfc-style.enable = true;
+              nixfmt.enable = true;
             };
           };
         };
@@ -85,12 +86,11 @@
             package_version
             ;
         };
-
-        flake.overlays.default = (
-          final: prev: {
-            stoicquotes = self.packages.${final.system}.default;
-          }
-        );
       }
-    );
+    )
+    // {
+      overlays.default = final: prev: {
+        stoicquotes = self.packages.${final.stdenv.hostPlatform.system}.default;
+      };
+    };
 }
