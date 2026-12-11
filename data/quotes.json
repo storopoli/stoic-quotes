@@ -1,710 +1,498 @@
 [
   {
-    "text": "A bad feeling is a commotion of the mind repugnant to reason, and against nature.",
-    "author": "Zeno"
-  },
-  {
-    "text": "A gem cannot be polished without friction, nor a man perfected without trials.",
-    "author": "Seneca"
-  },
-  {
-    "text": "A ship should not ride on a single anchor, nor life on a single hope.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Accept the things to which fate binds you, and love the people with whom fate brings you together, but do so with all your heart.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "All learning consists in turning words into things.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "All the good are friends of one another.",
-    "author": "Zeno"
-  },
-  {
-    "text": "Anger, if not restrained, is frequently more hurtful to us than the injury that provokes it.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Associate with those who will make a better person of you.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Better to trip with the feet than with the tongue",
-    "author": "Zeno"
-  },
-  {
-    "text": "Blushing is the color of virtue.",
-    "author": "Diogenes"
-  },
-  {
-    "text": "Cease to hope and you will cease to fear.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Circumstances do not make the man; they merely reveal him to himself.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Conceal a flaw, and the world will imagine the worst.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Confine yourself to the present.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Consider at what price you sell your integrity, but please, for God’s sake, don’t sell it cheap.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Death smiles at us all, but all a man can do is smile back.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Difficulties are things that show a person what they are.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Difficulties strengthen the mind, as labor does the body.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Difficulty comes from our lack of confidence.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Dogs and philosophers do the greatest good and get the fewest rewards.",
-    "author": "Diogenes"
-  },
-  {
-    "text": "Don't explain your philosophy. Embody it.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Each day provides its own gifts.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Everything we hear is an opinion, not a fact. Everything we see is a perspective, not the truth.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Exile is the time to live like a wise man.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Extravagance is its own destroyer.",
-    "author": "Zeno"
-  },
-  {
-    "text": "Fate is the endless chain of causation, whereby things are; the reason or formula by which the world goes on.",
-    "author": "Zeno"
-  },
-  {
-    "text": "First learn the meaning of what you say, and then speak.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "First say to yourself what you would be; and then do what you have to do.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "For many men, the acquisition of wealth does not end their troubles, it only changes them.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Freedom is secured not by the fulfilling of men's desires, but by the removal of desire.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Freedom is the only worthy goal in life. It is won by disregarding things that lie beyond our control.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Freedom is the right to live as we wish.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Give yourself a gift, the present moment.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Hang on to your youthful enthusiasms, you will be able to use them better when you are older.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Happiness and freedom begin with a clear understanding of one principle: Some things are within our control, and some things are not.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Happiness is a good flow of life.",
-    "author": "Zeno"
-  },
-  {
-    "text": "Have I been made for this, to lie under the blankets and keep myself warm?",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "He suffers more than necessary, who suffers before it is necessary.",
-    "author": "Seneca"
-  },
-  {
-    "text": "He who fears death will never do anything worth of a man who is alive.",
-    "author": "Seneca"
-  },
-  {
-    "text": "He who fears he will suffer, already suffers because he fears.",
-    "author": "Seneca"
-  },
-  {
-    "text": "He who is brave is free.",
-    "author": "Seneca"
-  },
-  {
-    "text": "He who is greedy is always in want.",
-    "author": "Zeno"
-  },
-  {
-    "text": "He who lives in harmony with himself lives in harmony with the universe.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "He with the most who is content with the least.",
-    "author": "Diogenes"
-  },
-  {
-    "text": "How ridiculous and how strange to be surprised at anything which happens in life.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "How trivial the things we want so passionately are.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Humanity must seek what is NOT simple and obvious using the simple and obvious.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Hurry up and live.",
-    "author": "Seneca"
-  },
-  {
-    "text": "I am not an Athenian or a Greek, but a citizen of the world.",
-    "author": "Diogenes"
-  },
-  {
-    "text": "I cannot escape death, but at least I can escape the fear of it.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "If anyone tells you that such a person speaks ill of you, don’t make excuses about what is said of you, but answer: \"He does not know my other faults, else he would not have mentioned only these.\"",
-    "author": "Epictetus"
-  },
-  {
-    "text": "If it is not right, do not do it; if it is not true, do not say it.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "If one accomplishes some good though with toil, the toil passes, but the good remains.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "If you are distressed by anything external, the pain is not due to the thing itself, but to your estimate of it; and this you have the power to revoke at any moment.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "If you really want to escape the things that harass you, what you're needing is not to be in a different place but to be a different person.",
-    "author": "Seneca"
-  },
-  {
-    "text": "If you seek truth you will not seek victory by dishonorable means, and if you find truth you will become invincible.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "If you want something good, get it yourself.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "If you want to improve, be content to be thought foolish and stupid.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Ignorance is the cause of fear.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It does not matter how many books you have, but how good are the books which you have.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It does not matter what you bear, but how you bear it.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It is a rough road that leads to the heights of greatness.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It is difficulties that show what men are.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "It is impossible for a man to learn what he thinks he already knows.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "It is in our power to have no opinion about a thing, and not to be disturbed in our soul; for things themselves have no natural power to form our judgments.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "It is more civilized to make fun of life than to bewail it.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It is not death that a man should fear, but he should fear never beginning to live.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "It is not the consuming of food but the desire for food that hinders the philosopher.",
-    "author": "Musonius Rufus"
+    "text": "We suffer more often in imagination than in reality.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "13.4",
+    "translator": "Richard M. Gummere (1917)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13"
+  },
+  {
+    "text": "While we are postponing, life speeds by.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "1.2",
+    "translator": "Richard M. Gummere (1917)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1"
+  },
+  {
+    "text": "Everywhere means nowhere.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "2.2",
+    "translator": "Richard M. Gummere (1917)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
   },
   {
     "text": "It is not the man who has too little, but the man who craves more, that is poor.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It is not what happens to you, but how you react to it that matters.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "It is possible to be a good man without anyone realizing it. Remember that the gods, not other people, will reward us.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "It is the nature of the wise to resist pleasures, but the foolish to be a slave to them.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "It is the power of the mind to be unconquerable.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It takes more than just a good-looking body. You’ve got to have the heart and soul to go with it.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "It's not that we have a short time to live, but that we waste much of it.",
-    "author": "Seneca"
-  },
-  {
-    "text": "It's not what happens to you, but how you react to it that matters.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Kindness is invincible, but only when it’s sincere, with no hypocrisy or faking.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Know, first, who you are, and then adorn yourself accordingly.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Life is long, if you know how to use it.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Life is neither good or evil, but only a place for good and evil.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Life is very short and anxious for those who forget the past, neglect the present, and fear the future.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Life, if well lived, is long enough.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Love is born into every human being; it calls back the halves of our original nature together.",
-    "author": "Plato"
-  },
-  {
-    "text": "Love is not about possession, love is about appreciation.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Make the best use of what is in your power, and take the rest as it happens.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Man conquers the world by conquering himself.",
-    "author": "Zeno"
-  },
-  {
-    "text": "Man’s proper work is the practice of the virtues, which alone produce happiness.",
-    "author": "Zeno"
-  },
-  {
-    "text": "Nature must be followed.",
-    "author": "Zeno"
-  },
-  {
-    "text": "No great thing is created suddenly.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "No loss should be more regrettable to us than losing our time, for it’s irretrievable.",
-    "author": "Zeno"
-  },
-  {
-    "text": "No man is free who is not master of himself.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Nowhere can man find a quieter or more untroubled retreat than in his own soul.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "On the occasion of every accident that befalls you, remember to turn to yourself and inquire what power you have for turning it to use.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "One of the most beautiful qualities of true friendship is to understand and be understood.",
-    "author": "Seneca"
-  },
-  {
-    "text": "One should avoid seeking luxury for what one seeks, one is enslaved to.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Only by exhibiting actions in harmony with the sound words which he has received will anyone be helped by philosophy.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Only the educated are free.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Only time can heal what reason cannot.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Our individual life is a part of the entire cosmos, governed by the universal reason, logos.",
-    "author": "Zeno"
-  },
-  {
-    "text": "Our life is what our thoughts make it.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Our plans miscarry because they have no aim. When a man does not know what harbor he is making for, no wind is the right wind.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Philosophy needs no special time or place or circumstances in which to practice it.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Poverty is a virtue which one can teach oneself.",
-    "author": "Diogenes"
-  },
-  {
-    "text": "Religion is regarded by the common people as true, by the wise as false, and by rulers as useful.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Settle on the type of person you want to be and stick to it, whether alone or in company.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Since every man dies, it is better to die with distinction than to live long.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Steel your sensibilities, so that life shall hurt you as little as possible.",
-    "author": "Zeno"
-  },
-  {
-    "text": "That we are not given complete control is to our mutual advantage, so that we might learn to live in a community of equals. To get angry at something means you’ve forgotten: We always die, and we’re all equal at birth and death.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "The best answer to anger is silence.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "The best revenge is not to be like your enemy.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "The foundation of every state is the education of its youth.",
-    "author": "Diogenes"
-  },
-  {
-    "text": "The greatest blessings of mankind are within us and within our reach. A wise man is content with his lot, whatever it may be, without wishing for what he has not.",
-    "author": "Seneca"
-  },
-  {
-    "text": "The greatest obstacle to living is expectancy, which depends upon the morrow and wastes today.",
-    "author": "Seneca"
-  },
-  {
-    "text": "The greatest remedy for anger is delay.",
-    "author": "Seneca"
-  },
-  {
-    "text": "The happiness of your life depends upon the quality of your thoughts.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "The key is to keep company only with people who uplift you, whose presence calls forth your best.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "The mob is the mother of tyrants.",
-    "author": "Diogenes"
-  },
-  {
-    "text": "The more we value things outside our control, the less control we have.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "The obstacle is the way.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "The only wealth which you will keep forever is the wealth you have given away.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Thus whoever destroys human marriage destroys the home, the city-the whole human race.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Time is a sort of river of passing events, and strong is its current; no sooner is a thing brought to sight than it is swept by and another takes its place, and this too will be swept away.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "To enjoy life, we must touch much of it lightly.",
-    "author": "Seneca"
-  },
-  {
-    "text": "To love is to wish well for someone and seek their good.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "True happiness is... to enjoy the present, without anxious dependence upon the future.",
-    "author": "Seneca"
-  },
-  {
-    "text": "True wisdom comes to each of us when we realize how little we understand about life, ourselves, and the world around us.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Virtue is not simply theoretical knowledge, but it is practical application as well.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Virtue is nothing else than right reason.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Waste no more time arguing what a good man should be. Be one.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "We are born with a desire for our own good.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "We are disturbed not by things, but by the views which we take of them.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "We are more often frightened than hurt; and we suffer more from imagination than from reality.",
-    "author": "Seneca"
-  },
-  {
-    "text": "We begin to lose our hesitation to do immoral things when we lose our hesitation to speak of them.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "We cannot choose our external circumstances, but we can always choose how we respond to them.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "We cannot control the external events around us; we can control ourselves. It is not things that trouble us, but our judgments about things.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "We cannot control the impressions others form about us, and the effort to do so only debases our character.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "We cannot step twice into the same river.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "We have two ears and one mouth so that we can listen twice as much as we speak.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "We should not abandon our training, but stand up to disaster and learn to confront it.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "We should not spoil what we have by desiring what we have not; but remember that what we now have was once among the things we only hoped for.",
-    "author": "Zeno"
-  },
-  {
-    "text": "We suffer more often in imagination than in reality.",
-    "author": "Seneca"
-  },
-  {
-    "text": "We will be invincible if we enter the fight armed with proper training.",
-    "author": "Musonius Rufus"
-  },
-  {
-    "text": "Wealth consists not in having great possessions, but in having few wants.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Wealth is the slave of a wise man and the master of a fool.",
-    "author": "Seneca"
-  },
-  {
-    "text": "Well-being is realized by small steps, but is truly no small thing.",
-    "author": "Zeno"
-  },
-  {
-    "text": "What is not good for the swarm is not good for the bee.‍",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "What really ruins our character is the fact that none of us looks back over his life.",
-    "author": "Seneca"
-  },
-  {
-    "text": "When a person spends all his time in foreign travel, he ends by having many acquaintances, but no friends.",
-    "author": "Seneca"
-  },
-  {
-    "text": "When you are offended at any man's fault, turn to yourself and study your own failings.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "When you arise in the morning, think of what a precious privilege it is to be alive – to breathe, to think, to enjoy, to love.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Wherever there is a human being, there is an opportunity for kindness.",
-    "author": "Seneca"
-  },
-  {
-    "text": "While we wait for life, life passes.",
-    "author": "Seneca"
-  },
-  {
-    "text": "You can commit injustice by doing nothing.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "You have power over your mind - not outside events. Realize this, and you will find strength.",
-    "author": "Marcus Aurelius"
-  },
-  {
-    "text": "Seek not the good in external things; seek it in yourselves.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Small-minded people blame others. Average people blame themselves. The wise see all blame as foolishness.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "We are not disturbed by what happens to us, but by our thoughts about what happens to us.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Men are not afraid of things, but of how they view them.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "If someone speaks badly of you, do not defend yourself against the accusations, but reply; \"you obviously don't know about my other vices, otherwise you would have mentioned these as well.\"",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Difficulty shows what men are.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Your happiness depends on three things, all of which are within your power: your will, your ideas concerning the events in which you are involved, and the use you make of your ideas.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "You become what you give your attention to.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "No man is free until he is a master of himself.",
-    "author": "Epictetus"
-  },
-  {
-    "text": "Luck is what happens when preparation meets opportunity.",
-    "author": "Seneca"
-  },
-  {
-    "text": "If a man knows not to which port he sails, no wind is favorable.",
-    "author": "Seneca"
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "2.6",
+    "translator": "Richard M. Gummere (1917)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
+  },
+  {
+    "text": "Associate with those who will make a better man of you.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "7.8",
+    "translator": "Richard M. Gummere (1917)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_7"
+  },
+  {
+    "text": "Set aside a few days to live on very little of the cheapest food and wear hard, scratchy clothes, and ask yourself: \"Is this what I was afraid of?\"",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "18.5",
+    "translator": "Own translation from the Latin",
+    "url": "https://scaife.perseus.org/reader/urn:cts:latinLit:phi1017.phi015.perseus-lat2:18.5/"
+  },
+  {
+    "text": "He who has learned to die has unlearned slavery.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "26.10",
+    "translator": "Richard M. Gummere (1917)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_26"
+  },
+  {
+    "text": "Our plans miscarry because they have no aim. When a man does not know what harbour he is making for, no wind is the right wind.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "71.3",
+    "translator": "Richard M. Gummere (1920)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_71"
   },
   {
     "text": "As long as you live, keep learning how to live.",
-    "author": "Seneca"
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "76.3",
+    "translator": "Richard M. Gummere (1920)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_76"
   },
   {
-    "text": "Often a very old man has no other proof of his long life than his age.",
-    "author": "Seneca"
+    "text": "As with a play, so with life: what counts is not how long it lasts, but how well it is acted.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "77.20",
+    "translator": "Own translation from the Latin",
+    "url": "https://scaife.perseus.org/reader/urn:cts:latinLit:phi1017.phi015.perseus-lat2:77.20/"
   },
   {
-    "text": "To be everywhere is to be nowhere.",
-    "author": "Seneca"
+    "text": "He suffers more than is necessary, who suffers before it is necessary.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "98.8",
+    "translator": "Richard M. Gummere (1925)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_98"
   },
   {
-    "text": "Read good books many times, rather than many books.",
-    "author": "Seneca"
+    "text": "Begin at once to live, and count each separate day as a separate life.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "101.10",
+    "translator": "Richard M. Gummere (1925)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_101"
   },
   {
-    "text": "The impediment to action advances action. What stands in the way becomes the way.",
-    "author": "Marcus Aurelius"
+    "text": "If you want to escape what weighs you down, you don't need to be somewhere else; you need to be someone else.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "104.8",
+    "translator": "Own translation from the Latin",
+    "url": "https://scaife.perseus.org/reader/urn:cts:latinLit:phi1017.phi015.perseus-lat2:104.8/"
   },
   {
-    "text": "Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial. All these things happen to them by reason of their ignorance of what is good and evil.",
-    "author": "Marcus Aurelius"
+    "text": "It's not because things are hard that we don't dare; they are hard because we don't dare.",
+    "author": "Seneca",
+    "work": "Moral Letters to Lucilius",
+    "locator": "104.26",
+    "translator": "Own translation from the Latin",
+    "url": "https://scaife.perseus.org/reader/urn:cts:latinLit:phi1017.phi015.perseus-lat2:104.26/"
   },
   {
-    "text": "Today I escaped from anxiety. Or no, I discarded it, because it was within me, in my own perceptions—not outside.",
-    "author": "Marcus Aurelius"
+    "text": "It does not matter what you bear, but how you bear it.",
+    "author": "Seneca",
+    "work": "On Providence",
+    "locator": "2.4",
+    "translator": "Aubrey Stewart (1889)",
+    "url": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt"
   },
   {
-    "text": "To be like the rock that the waves keep crashing over. It stands unmoved and the raging of the sea falls still around it.",
-    "author": "Marcus Aurelius"
+    "text": "Fire tries gold, misfortune tries brave men.",
+    "author": "Seneca",
+    "work": "On Providence",
+    "locator": "5.10",
+    "translator": "Aubrey Stewart (1889)",
+    "url": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt"
   },
   {
-    "text": "The best revenge is not to be like that.",
-    "author": "Marcus Aurelius"
+    "text": "The invulnerable is not that which is never struck, but that which is never wounded.",
+    "author": "Seneca",
+    "work": "On the Firmness of the Wise Man",
+    "locator": "3.3",
+    "translator": "Aubrey Stewart (1889)",
+    "url": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt"
+  },
+  {
+    "text": "The greatest remedy for anger is delay.",
+    "author": "Seneca",
+    "work": "On Anger",
+    "locator": "2.29.1",
+    "translator": "Aubrey Stewart (1889)",
+    "url": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt"
+  },
+  {
+    "text": "Wherever there is a human being, there is room for kindness.",
+    "author": "Seneca",
+    "work": "On the Happy Life",
+    "locator": "24.3",
+    "translator": "Own translation from the Latin",
+    "url": "https://www.thelatinlibrary.com/sen/sen.vita.shtml"
+  },
+  {
+    "text": "Life is long enough, if you know how to use it.",
+    "author": "Seneca",
+    "work": "On the Shortness of Life",
+    "locator": "2.1",
+    "translator": "Aubrey Stewart (1889)",
+    "url": "https://www.gutenberg.org/cache/epub/64576/pg64576.txt"
+  },
+  {
+    "text": "We must make the best of what is up to us, and work with the rest as it naturally is.",
+    "author": "Epictetus",
+    "work": "Discourses",
+    "locator": "1.1.17",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0557.tlg001.perseus-grc2:1.1.17/"
+  },
+  {
+    "text": "Only consider at what price you sell your freedom of will. If you must sell it, man, at least do not sell it cheap.",
+    "author": "Epictetus",
+    "work": "Discourses",
+    "locator": "1.2.33",
+    "translator": "W. A. Oldfather (1925)",
+    "url": "https://archive.org/details/epictetusdiscour01epicuoft"
+  },
+  {
+    "text": "No great thing is created suddenly.",
+    "author": "Epictetus",
+    "work": "Discourses",
+    "locator": "1.15.7",
+    "translator": "T. W. Higginson (1890)",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg001/tlg0557.tlg001.perseus-eng4.xml"
+  },
+  {
+    "text": "When I see someone anxious, I ask: what is it this person wants? If they didn't want something that isn't up to them, how could they still be anxious?",
+    "author": "Epictetus",
+    "work": "Discourses",
+    "locator": "2.13.1",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0557.tlg001.perseus-grc2:2.13.1/"
+  },
+  {
+    "text": "No one can start to learn what they think they already know.",
+    "author": "Epictetus",
+    "work": "Discourses",
+    "locator": "2.17.1",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0557.tlg001.perseus-grc2:2.17.1/"
+  },
+  {
+    "text": "If you wish to be a good reader, read; if you wish to be a good writer, write.",
+    "author": "Epictetus",
+    "work": "Discourses",
+    "locator": "2.18.2",
+    "translator": "W. A. Oldfather (1925)",
+    "url": "https://en.wikisource.org/wiki/Epictetus,_the_Discourses_as_reported_by_Arrian,_the_Manual,_and_Fragments/Book_2/Chapter_18"
+  },
+  {
+    "text": "First, say to yourself what you would be; and then do what you have to do.",
+    "author": "Epictetus",
+    "work": "Discourses",
+    "locator": "3.23.1",
+    "translator": "T. W. Higginson (1890)",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg001/tlg0557.tlg001.perseus-eng4.xml"
+  },
+  {
+    "text": "Freedom is secured not by the fulfilling of men's desires, but by the removal of desire.",
+    "author": "Epictetus",
+    "work": "Discourses",
+    "locator": "4.1.175",
+    "translator": "P. E. Matheson (1916)",
+    "url": "https://archive.org/details/epictetus02epicuoft"
+  },
+  {
+    "text": "Men are disturbed not by things, but by the views which they take of things.",
+    "author": "Epictetus",
+    "work": "Enchiridion",
+    "locator": "5",
+    "translator": "T. W. Higginson (1890)",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0557/tlg002/tlg0557.tlg002.perseus-eng4.xml"
+  },
+  {
+    "text": "The uneducated blame others when things go badly for them; those beginning their education blame themselves; the fully educated blame neither others nor themselves.",
+    "author": "Epictetus",
+    "work": "Enchiridion",
+    "locator": "5",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:5.1/"
+  },
+  {
+    "text": "If you want to make progress, accept being thought foolish and simple-minded about external things.",
+    "author": "Epictetus",
+    "work": "Enchiridion",
+    "locator": "13",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:13.1/"
+  },
+  {
+    "text": "If you hear that someone is speaking ill of you, don't defend yourself. Reply: \"They obviously didn't know my other faults, or they wouldn't have mentioned just these.\"",
+    "author": "Epictetus",
+    "work": "Enchiridion",
+    "locator": "33.9",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0557.tlg002.perseus-grc2:33.9/"
+  },
+  {
+    "text": "At dawn, tell yourself: today I will meet the meddler, the ingrate, the bully, the cheat, the envious and the unsociable. All this comes from their not knowing good from bad.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "2.1",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:2.1/"
+  },
+  {
+    "text": "Act, speak and think in each case as one who might leave life this very moment.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "2.11",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:2.11/"
+  },
+  {
+    "text": "The happiness of your life depends upon the quality of your thoughts.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "3.9",
+    "translator": "Jeremy Collier (1701)",
+    "url": "https://archive.org/details/emperormarcusant01marc"
+  },
+  {
+    "text": "Nowhere can a man find a retreat more full of peace or more free from care than his own soul.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "4.3",
+    "translator": "C. R. Haines (1916)",
+    "url": "https://archive.org/details/communingswithhi00marc"
+  },
+  {
+    "text": "Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "4.49",
+    "translator": "George Long (1862)",
+    "url": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt"
+  },
+  {
+    "text": "Was I made for this, to lie in bed under the covers and keep myself warm?",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "5.1",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:5.1/"
+  },
+  {
+    "text": "When you are knocked off course, come back, and be content if most of what you do befits a human being.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "5.9",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:5.9/"
+  },
+  {
+    "text": "The mind turns every obstacle to its purpose: what holds up the work moves it forward, and what blocks the road helps us along it.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "5.20",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:5.20/"
+  },
+  {
+    "text": "The best way to get back at someone is not to become like them.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "6.6",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:6.6/"
+  },
+  {
+    "text": "If anyone can show me I am wrong in thought or deed, I will gladly change. I seek the truth, which never harmed anyone; harm comes to whoever clings to their error and ignorance.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "6.21",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:6.21/"
+  },
+  {
+    "text": "Adapt yourself to the circumstances your lot has brought you, and love the people it has set you among, and mean it.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "6.39",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:6.39/"
+  },
+  {
+    "text": "What is not good for the swarm is not good for the bee.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "6.54",
+    "translator": "Gerald H. Rendall (1898)",
+    "url": "https://archive.org/details/marcusaureliusan00marcrich"
+  },
+  {
+    "text": "Don't be ashamed of being helped. Your job is to do your assigned part, like a soldier in an assault on the walls.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "7.7",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:7.7/"
+  },
+  {
+    "text": "Draw a line around the present moment.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "7.29",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:7.29/"
+  },
+  {
+    "text": "Dig within. Inside is the spring of good, and it can keep welling up if you keep digging.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "7.59",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:7.59/"
+  },
+  {
+    "text": "Very little indeed is necessary for living a happy life.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "7.67",
+    "translator": "George Long (1862)",
+    "url": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt"
+  },
+  {
+    "text": "Men exist for the sake of one another. Teach them then, or bear with them.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "8.59",
+    "translator": "George Long (1862)",
+    "url": "https://en.wikisource.org/wiki/The_Thoughts_of_the_Emperor_Marcus_Aurelius_Antoninus/Book_VIII"
+  },
+  {
+    "text": "There is often an injustice of omission as well as of commission.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "9.5",
+    "translator": "C. R. Haines (1916)",
+    "url": "https://archive.org/details/communingswithhi00marc"
+  },
+  {
+    "text": "Today I got out of every difficulty. Or rather, I threw every difficulty out, because it was not outside me but inside, in my judgments.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "9.13",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:9.13/"
+  },
+  {
+    "text": "Put an end once for all to this discussion of what a good man should be, and be one.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "10.16",
+    "translator": "C. R. Haines (1916)",
+    "url": "https://archive.org/details/communingswithhi00marc"
+  },
+  {
+    "text": "When someone's wrongdoing offends you, turn at once to yourself and ask what similar wrong you do.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "10.30",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:10.30/"
+  },
+  {
+    "text": "Goodwill is unconquerable if it is genuine, not a forced grin or play-acting.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "11.18",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:11.18/"
+  },
+  {
+    "text": "Do not fear that your life will one day end; fear never having begun to live in keeping with nature.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "12.1",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:12.1/"
+  },
+  {
+    "text": "I have often wondered how everyone loves themselves more than anyone else, yet values their own opinion of themselves less than other people's.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "12.4",
+    "translator": "Own translation from the Greek",
+    "url": "https://scaife.perseus.org/reader/urn:cts:greekLit:tlg0562.tlg001.perseus-grc2:12.4/"
+  },
+  {
+    "text": "If it is not right, do not do it: if it is not true, do not say it.",
+    "author": "Marcus Aurelius",
+    "work": "Meditations",
+    "locator": "12.17",
+    "translator": "George Long (1862)",
+    "url": "https://www.gutenberg.org/cache/epub/15877/pg15877.txt"
+  },
+  {
+    "text": "I made a prosperous voyage when I suffered shipwreck.",
+    "author": "Zeno of Citium",
+    "work": "quoted in Diogenes Laertius, Lives of the Eminent Philosophers",
+    "locator": "7.4",
+    "translator": "R. D. Hicks (1925)",
+    "url": "https://en.wikisource.org/wiki/Lives_of_the_Eminent_Philosophers/Book_VII"
+  },
+  {
+    "text": "Better to trip with the feet than with the tongue.",
+    "author": "Zeno of Citium",
+    "work": "quoted in Diogenes Laertius, Lives of the Eminent Philosophers",
+    "locator": "7.26",
+    "translator": "R. D. Hicks (1925)",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-greekLit/master/data/tlg0004/tlg001/tlg0004.tlg001.perseus-eng2.xml"
+  },
+  {
+    "text": "What progress, you ask, have I made? I have begun to be a friend to myself.",
+    "author": "Hecato of Rhodes",
+    "work": "quoted in Seneca, Moral Letters to Lucilius",
+    "locator": "6.7",
+    "translator": "Richard M. Gummere (1917)",
+    "url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_6"
+  },
+  {
+    "text": "I will show you a love potion made without drugs, without herbs, without any witch's spell: if you want to be loved, love.",
+    "author": "Hecato of Rhodes",
+    "work": "quoted in Seneca, Moral Letters to Lucilius",
+    "locator": "9.6",
+    "translator": "Own translation from the Latin",
+    "url": "https://www.thelatinlibrary.com/sen/seneca.ep1.shtml"
+  },
+  {
+    "text": "If you accomplish anything noble with toil, the toil passes, but the noble deed endures.",
+    "author": "Musonius Rufus",
+    "work": "quoted in Aulus Gellius, Attic Nights",
+    "locator": "16.1.2",
+    "translator": "J. C. Rolfe (1927)",
+    "url": "https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1254/phi001/phi1254.phi001.perseus-eng1.xml"
   }
 ]

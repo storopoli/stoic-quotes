@@ -4,10 +4,12 @@ import { dirname, resolve } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { validateQuotes } from "../scripts/validate.mjs";
+import { OPTIONAL_STRING_FIELDS, validateQuotes } from "../scripts/validate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const QUOTES_PATH = resolve(ROOT, "data/quotes.json");
+// Quotes are meant to be read in one glance; see "Curation" in the README.
+const MAX_WORDS = 35;
 
 describe("validateQuotes", () => {
   it("accepts minimal and full-metadata entries", () => {
@@ -83,10 +85,68 @@ describe("validateQuotes", () => {
 });
 
 describe("data/quotes.json", () => {
+  const quotes = JSON.parse(readFileSync(QUOTES_PATH, "utf8"));
+  const label = (entry, i) => `quotes[${i}] (${entry.author}: "${entry.text}")`;
+
   it("parses as valid JSON and passes structural validation", () => {
-    const raw = readFileSync(QUOTES_PATH, "utf8");
-    const parsed = JSON.parse(raw);
-    const validated = validateQuotes(parsed);
+    const validated = validateQuotes(quotes);
     assert.ok(validated.length > 0);
+  });
+
+  it("has only known fields, in every entry", () => {
+    const known = new Set(["text", "author", ...OPTIONAL_STRING_FIELDS]);
+    quotes.forEach((entry, i) => {
+      for (const key of Object.keys(entry)) {
+        assert.ok(known.has(key), `${label(entry, i)} has unknown field "${key}"`);
+      }
+    });
+  });
+
+  it("cites a primary source for every quote", () => {
+    quotes.forEach((entry, i) => {
+      for (const field of OPTIONAL_STRING_FIELDS) {
+        const value = entry[field];
+        assert.ok(
+          typeof value === "string" && value.length > 0 && value.trim() === value,
+          `${label(entry, i)} needs a non-empty trimmed "${field}"`,
+        );
+      }
+      assert.match(entry.url, /^https:\/\/\S+$/, `${label(entry, i)} url`);
+    });
+  });
+
+  it("keeps every quote short", () => {
+    quotes.forEach((entry, i) => {
+      const words = entry.text.split(/\s+/).length;
+      assert.ok(
+        words <= MAX_WORDS,
+        `${label(entry, i)} has ${words} words; the limit is ${MAX_WORDS}`,
+      );
+    });
+  });
+
+  it("has no duplicate quotes", () => {
+    const seen = new Map();
+    quotes.forEach((entry, i) => {
+      const key = entry.text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      assert.ok(
+        !seen.has(key),
+        `${label(entry, i)} duplicates quotes[${seen.get(key)}]`,
+      );
+      seen.set(key, i);
+    });
+  });
+
+  it("has no invisible, control, or doubled whitespace characters", () => {
+    // Control characters, no-break and exotic spaces, zero-width characters,
+    // bidi marks, and the byte order mark.
+    const invisible =
+      /[\u0000-\u001f\u007f-\u00a0\u00ad\u1680\u180e\u2000-\u200f\u2028-\u202f\u205f-\u2064\u3000\ufeff]/;
+    quotes.forEach((entry, i) => {
+      for (const [field, value] of Object.entries(entry)) {
+        assert.doesNotMatch(value, invisible, `${label(entry, i)} ${field}`);
+        assert.doesNotMatch(value, / {2}/, `${label(entry, i)} ${field}`);
+      }
+    });
   });
 });
