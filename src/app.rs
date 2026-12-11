@@ -18,7 +18,7 @@ pub fn App() -> Element {
         div {
             class: "min-h-screen flex flex-col items-center justify-center text-white",
             div {
-                class: "card card-bordered border-accent bg-base-300 shadow-2xl mx-4 p-10 rounded-lg",
+                class: "card card-border border-accent bg-base-300 shadow-2xl mx-4 p-10 rounded-lg",
                 Quote { quote }
             }
 

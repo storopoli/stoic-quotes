@@ -45,10 +45,10 @@
 		},
 		{
 			"type": "shell",
-			"command": "dx serve --hot-reload",
+			"command": "dx serve",
 			"problemMatcher": [],
 			"group": "build",
-			"label": "dioxus: serve",
+			"label": "dioxus: serve"
 		}
 	]
 }

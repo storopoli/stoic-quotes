@@ -2,7 +2,7 @@ name: GitHub Pages
 
 env:
   CARGO_TERM_COLOR: always
-  DIOXUS_VERSION: 0.7.2
+  DIOXUS_VERSION: 0.7.10
 
 on:
   push:
@@ -19,17 +19,16 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      actions: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        run: rustup install stable --target wasm32-unknown-unknown
+        run: rustup toolchain install
 
-      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - name: Install Dioxus
         run: cargo install --locked dioxus-cli@${{ env.DIOXUS_VERSION }}
@@ -46,9 +45,7 @@ jobs:
   deploy:
     name: Deploy
     permissions:
-      # For the push to `gh-pages` branch.
       id-token: write
-      contents: write
       pages: write
     if: github.ref == 'refs/heads/main'
     environment:
@@ -60,4 +57,4 @@ jobs:
       - name: Deploy to GitHub Pages
         if: success()
         id: deployment
-        uses: actions/deploy-pages@cd2ce8fcbc39b97be8ca5fce6e763baed58fa128 # v5.0.0
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

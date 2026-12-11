@@ -6,7 +6,7 @@ use dioxus::prelude::*;
 use crate::data::{QuoteEntry, random_quote};
 
 #[cfg(debug_assertions)]
-use log::info;
+use dioxus::logger::tracing::info;
 
 /// Quote
 #[component]
