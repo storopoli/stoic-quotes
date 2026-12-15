@@ -22,4 +22,5 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Run zizmor 🌈
-        run: uvx zizmor .
+        # Pin the release so every run uses the same reviewed version.
+        run: uvx zizmor==1.33.1 .

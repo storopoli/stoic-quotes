@@ -77,4 +77,37 @@ describe("build helpers", () => {
     assert.doesNotMatch(out, /^import /m);
     assert.match(out, /const QUOTES = \[\{"text":"Test\.","author":"Zeno"\}\];/);
   });
+
+  it("does not strip export-looking lines inside comments or strings", () => {
+    const logic = [
+      "/*",
+      "export function commentedOut() {}",
+      "*/",
+      "const doc = `",
+      "export const documented = 1;",
+      "`;",
+      "export function realExport() { return doc; }",
+    ].join("\n");
+    const app = [
+      'import { realExport } from "./logic.js";',
+      "const quoted = `",
+      "export const inString = 2;",
+      "`;",
+      "/*",
+      "export function alsoCommented() {}",
+      "*/",
+      "window.__stoicInit = () => realExport();",
+    ].join("\n");
+    const out = bundleAppJs(
+      [{ text: "Test.", author: "Zeno" }],
+      logic,
+      app,
+    );
+    assert.match(out, /^export function commentedOut\(\) \{\}$/m);
+    assert.match(out, /^export const documented = 1;$/m);
+    assert.match(out, /^export const inString = 2;$/m);
+    assert.match(out, /^export function alsoCommented\(\) \{\}$/m);
+    assert.match(out, /^function realExport\(\)/m);
+    assert.doesNotMatch(out, /^import /m);
+  });
 });

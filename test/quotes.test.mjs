@@ -5,17 +5,21 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  DATA_FIELDS,
+  DOUBLED_SPACE_PATTERN,
   findQuoteDuplicates,
   findRosterAuthorErrors,
+  HTTPS_URL_PATTERN,
+  INVISIBLE_CHARACTER_PATTERN,
+  MAX_QUOTE_WORDS,
   OPTIONAL_STRING_FIELDS,
   ROSTER_AUTHORS,
+  validateQuoteDataset,
   validateQuotes,
 } from "../scripts/validate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const QUOTES_PATH = resolve(ROOT, "data/quotes.json");
-// Quotes are meant to be read in one glance; see "Curation" in the README.
-const MAX_WORDS = 35;
 
 describe("validateQuotes", () => {
   it("accepts minimal and full-metadata entries", () => {
@@ -86,6 +90,114 @@ describe("validateQuotes", () => {
           { text: "Quote.", author: "Seneca", url: ["https://example.org"] },
         ]),
       /url must be a string/,
+    );
+  });
+});
+
+describe("validateQuoteDataset", () => {
+  const fullQuote = {
+    text: "Waste no more time.",
+    author: "Marcus Aurelius",
+    work: "Meditations",
+    locator: "2.1",
+    translator: "George Long (1862)",
+    url: "https://example.org/meditations-2-1",
+  };
+
+  it("accepts complete, well-formed entries", () => {
+    const sample = [{ ...fullQuote }];
+    assert.equal(validateQuoteDataset(sample), sample);
+  });
+
+  it("accepts the repository's data/quotes.json", () => {
+    const quotes = JSON.parse(readFileSync(QUOTES_PATH, "utf8"));
+    assert.equal(validateQuoteDataset(quotes), quotes);
+  });
+
+  it("accepts a quote exactly at the word limit", () => {
+    const text = Array(MAX_QUOTE_WORDS).fill("word").join(" ");
+    const sample = [{ ...fullQuote, text }];
+    assert.equal(validateQuoteDataset(sample), sample);
+  });
+
+  it("rejects entries missing any of the six required fields", () => {
+    for (const field of DATA_FIELDS) {
+      const entry = { ...fullQuote };
+      delete entry[field];
+      assert.throws(
+        () => validateQuoteDataset([entry]),
+        new RegExp(`quotes\\[0\\]\\.${field}`),
+        `expected missing ${field} to fail`,
+      );
+    }
+  });
+
+  it("rejects empty, non-string, or untrimmed optional fields", () => {
+    for (const field of OPTIONAL_STRING_FIELDS) {
+      for (const value of ["", " padded ", 42]) {
+        assert.throws(
+          () => validateQuoteDataset([{ ...fullQuote, [field]: value }]),
+          new RegExp(`quotes\\[0\\]\\.${field}`),
+        );
+      }
+    }
+  });
+
+  it("rejects unknown fields", () => {
+    assert.throws(
+      () => validateQuoteDataset([{ ...fullQuote, note: "extra" }]),
+      /unknown field "note"/,
+    );
+  });
+
+  it("rejects quotes over the word limit", () => {
+    const text = Array(MAX_QUOTE_WORDS + 1).fill("word").join(" ");
+    assert.throws(
+      () => validateQuoteDataset([{ ...fullQuote, text }]),
+      new RegExp(
+        `${MAX_QUOTE_WORDS + 1} words; the limit is ${MAX_QUOTE_WORDS}`,
+      ),
+    );
+  });
+
+  it("rejects urls that are not https or contain whitespace", () => {
+    for (const url of [
+      "http://example.org/quote",
+      "mailto:someone@example.org",
+      "https://example.org/a quote",
+      "https://",
+    ]) {
+      assert.throws(
+        () => validateQuoteDataset([{ ...fullQuote, url }]),
+        /https URL/,
+      );
+    }
+  });
+
+  it("rejects invisible characters in any field", () => {
+    for (const field of DATA_FIELDS) {
+      const value = `${fullQuote[field]}\u200b`;
+      assert.throws(
+        () => validateQuoteDataset([{ ...fullQuote, [field]: value }]),
+        /invisible, control, or bidi/,
+      );
+    }
+  });
+
+  it("rejects doubled spaces in any field", () => {
+    assert.throws(
+      () =>
+        validateQuoteDataset([
+          { ...fullQuote, text: "Waste  no more time." },
+        ]),
+      /doubled spaces/,
+    );
+    assert.throws(
+      () =>
+        validateQuoteDataset([
+          { ...fullQuote, author: "Marcus  Aurelius" },
+        ]),
+      /doubled spaces/,
     );
   });
 });
@@ -189,8 +301,12 @@ describe("data/quotes.json", () => {
     assert.ok(validated.length > 0);
   });
 
+  it("passes the full dataset validation", () => {
+    assert.equal(validateQuoteDataset(quotes), quotes);
+  });
+
   it("has only known fields, in every entry", () => {
-    const known = new Set(["text", "author", ...OPTIONAL_STRING_FIELDS]);
+    const known = new Set(DATA_FIELDS);
     quotes.forEach((entry, i) => {
       for (const key of Object.keys(entry)) {
         assert.ok(known.has(key), `${label(entry, i)} has unknown field "${key}"`);
@@ -215,7 +331,7 @@ describe("data/quotes.json", () => {
           `${label(entry, i)} needs a non-empty trimmed "${field}"`,
         );
       }
-      assert.match(entry.url, /^https:\/\/\S+$/, `${label(entry, i)} url`);
+      assert.match(entry.url, HTTPS_URL_PATTERN, `${label(entry, i)} url`);
     });
   });
 
@@ -223,8 +339,8 @@ describe("data/quotes.json", () => {
     quotes.forEach((entry, i) => {
       const words = entry.text.split(/\s+/).length;
       assert.ok(
-        words <= MAX_WORDS,
-        `${label(entry, i)} has ${words} words; the limit is ${MAX_WORDS}`,
+        words <= MAX_QUOTE_WORDS,
+        `${label(entry, i)} has ${words} words; the limit is ${MAX_QUOTE_WORDS}`,
       );
     });
   });
@@ -238,14 +354,18 @@ describe("data/quotes.json", () => {
   });
 
   it("has no invisible, control, or doubled whitespace characters", () => {
-    // Control characters, no-break and exotic spaces, zero-width characters,
-    // bidi marks, and the byte order mark.
-    const invisible =
-      /[\u0000-\u001f\u007f-\u00a0\u00ad\u1680\u180e\u2000-\u200f\u2028-\u202f\u205f-\u2064\u3000\ufeff]/;
     quotes.forEach((entry, i) => {
       for (const [field, value] of Object.entries(entry)) {
-        assert.doesNotMatch(value, invisible, `${label(entry, i)} ${field}`);
-        assert.doesNotMatch(value, / {2}/, `${label(entry, i)} ${field}`);
+        assert.doesNotMatch(
+          value,
+          INVISIBLE_CHARACTER_PATTERN,
+          `${label(entry, i)} ${field}`,
+        );
+        assert.doesNotMatch(
+          value,
+          DOUBLED_SPACE_PATTERN,
+          `${label(entry, i)} ${field}`,
+        );
       }
     });
   });

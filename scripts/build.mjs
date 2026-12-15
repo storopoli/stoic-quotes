@@ -7,7 +7,7 @@ import { formatCitation } from "../site/logic.js";
 import {
   findQuoteDuplicates,
   findRosterAuthorErrors,
-  validateQuotes,
+  validateQuoteDataset,
 } from "./validate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -76,6 +76,24 @@ export function renderIndexHtml(template, fallbackQuote) {
 }
 
 /**
+ * Strip top-level `export` prefixes and `import` lines while leaving comments
+ * and string/template literals untouched.
+ *
+ * The non-code alternatives come first so their contents are returned as a
+ * single match and never reconsidered for module syntax.
+ *
+ * @param {string} source
+ * @returns {string}
+ */
+function stripModuleSyntax(source) {
+  const pattern =
+    /\/\/[^\n\r]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\\n\r])*'|"(?:\\.|[^"\\\n\r])*"|`(?:\\.|[^`\\])*`|^export[ \t]+|^import\s+[^\n]+;[ \t]*(?:\r?\n)*/gm;
+  return source.replace(pattern, (match) =>
+    /^export[ \t]+/.test(match) || /^import\s/.test(match) ? "" : match,
+  );
+}
+
+/**
  * Combine client quotes data, pure logic, and app wiring into a single classic script.
  *
  * @param {Array<{ text: string, author: string, work?: string, locator?: string }>} quotes
@@ -84,14 +102,16 @@ export function renderIndexHtml(template, fallbackQuote) {
  * @returns {string}
  */
 export function bundleAppJs(quotes, logicSource, appSource) {
-  const cleanLogic = logicSource.replace(/^export\s+/gm, "");
-  const cleanApp = appSource.replace(/^import\s+[^\n]+;\r?\n+/gm, "");
+  const cleanLogic = stripModuleSyntax(logicSource);
+  const cleanApp = stripModuleSyntax(appSource);
   const dataJson = JSON.stringify(serializeQuotesForClient(quotes));
   return `"use strict";\n(() => {\nconst QUOTES = ${dataJson};\n${cleanLogic}\n${cleanApp}\n})();\n`;
 }
 
 export function build() {
-  const quotes = validateQuotes(JSON.parse(readFileSync(QUOTES_PATH, "utf8")));
+  const quotes = validateQuoteDataset(
+    JSON.parse(readFileSync(QUOTES_PATH, "utf8")),
+  );
   const authors = findRosterAuthorErrors(quotes);
   if (authors.length > 0) {
     throw new Error(authors[0].message);

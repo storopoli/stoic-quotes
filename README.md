@@ -65,10 +65,11 @@ of objects:
 - `url`: where the wording can be checked. For a public-domain translation this
   is that translation; for an own translation it is the Greek or Latin text.
 
-`npm test` checks that every entry has all six fields, stays within the length
-limit, names an author on the roster in `scripts/validate.mjs`, and that the
-file has no duplicates or invisible characters. Two wordings of the same line
-count as a duplicate when at least half their words are the same.
+`npm test` and `npm run build` check that every entry has all six fields, stays
+within the length limit, names an author on the roster in
+`scripts/validate.mjs`, and that the file has no duplicates or invisible
+characters. Two wordings of the same line count as a duplicate when at least
+half their words are the same.
 
 ## Proposing a quote
 
