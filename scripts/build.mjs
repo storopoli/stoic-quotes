@@ -24,6 +24,7 @@ const STATIC_ASSETS = [
   "icon-192.png",
   "icon-512.png",
   "icon-512-maskable.png",
+  "fonts/satoshi-variable.woff2",
 ];
 
 /**
@@ -135,7 +136,9 @@ export function build() {
   );
 
   for (const filename of STATIC_ASSETS) {
-    copyFileSync(resolve(SITE_DIR, filename), resolve(DIST_DIR, filename));
+    const destination = resolve(DIST_DIR, filename);
+    mkdirSync(dirname(destination), { recursive: true });
+    copyFileSync(resolve(SITE_DIR, filename), destination);
   }
 }
 

@@ -1,6 +1,15 @@
 @import "tailwindcss" source(none);
 @source "./index.html";
 
+/* Satoshi by Indian Type Foundry, self-hosted from Fontshare (fontshare.com/fonts/satoshi). */
+@font-face {
+  font-family: "Satoshi";
+  src: url("./fonts/satoshi-variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-base-100: oklch(25.33% 0.016 252.42);
   --color-base-300: oklch(21.15% 0.012 254.09);

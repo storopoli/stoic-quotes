@@ -1,17 +1,35 @@
 "use strict";
 
-const CACHE = "stoic-quotes-v3";
+const CACHE = "stoic-quotes-v4";
 const PRECACHE_URLS = [
   "./",
   "./styles.css",
   "./app.js",
   "./manifest.json",
+  "./fonts/satoshi-variable.woff2",
   "./icon.svg",
   "./favicon-32x32.png",
+  "./apple-touch-icon.png",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-512-maskable.png",
 ];
+
+const SCOPE_URL = new URL("./", self.registration.scope);
+const ALLOWED_PATHS = new Set(
+  PRECACHE_URLS.map((path) => new URL(path, SCOPE_URL).pathname),
+);
 
 function isCacheable(response) {
   return response.ok && response.status === 200 && response.type === "basic";
+}
+
+function isAppShell(url) {
+  return (
+    url.origin === SCOPE_URL.origin &&
+    url.search === "" &&
+    ALLOWED_PATHS.has(url.pathname)
+  );
 }
 
 self.addEventListener("install", (event) => {
@@ -49,16 +67,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(request)
       .then((response) => {
-        if (isCacheable(response)) {
+        if (isCacheable(response) && isAppShell(url)) {
           const copy = response.clone();
           event.waitUntil(
-            caches.open(CACHE).then((cache) => {
-              const writes = [cache.put(request, copy.clone())];
-              if (request.mode === "navigate" && request.url !== rootUrl) {
-                writes.push(cache.put(rootUrl, copy));
-              }
-              return Promise.all(writes);
-            }),
+            caches
+              .open(CACHE)
+              .then((cache) => cache.put(request, copy)),
           );
         }
         return response;
