@@ -5,6 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import {
+  findQuoteDuplicates,
   findRosterAuthorErrors,
   OPTIONAL_STRING_FIELDS,
   ROSTER_AUTHORS,
@@ -118,6 +119,67 @@ describe("findRosterAuthorErrors", () => {
   });
 });
 
+describe("findQuoteDuplicates", () => {
+  it("flags a second copy once punctuation is ignored", () => {
+    const duplicates = findQuoteDuplicates([
+      { text: "Life is long if you know how to use it.", author: "Seneca" },
+      { text: "Life is long, if you know how to use it.", author: "Seneca" },
+    ]);
+    assert.deepEqual(
+      duplicates.map((duplicate) => duplicate.message),
+      ["quotes[1] repeats quotes[0]. Delete one entry from data/quotes.json."],
+    );
+  });
+
+  it("flags near-duplicate pairs the pre-curation roster shipped", () => {
+    const pairs = [
+      [
+        "It is not what happens to you, but how you react to it that matters.",
+        "It's not what happens to you, but how you react to it that matters.",
+        85,
+      ],
+      [
+        "The best revenge is not to be like your enemy.",
+        "The best revenge is not to be like that.",
+        73,
+      ],
+      [
+        "No man is free who is not master of himself.",
+        "No man is free until he is a master of himself.",
+        58,
+      ],
+      [
+        "We are more often frightened than hurt; and we suffer more from imagination than from reality.",
+        "We suffer more often in imagination than in reality.",
+        54,
+      ],
+    ];
+    for (const [earlier, later, percent] of pairs) {
+      const duplicates = findQuoteDuplicates([
+        { text: earlier, author: "Seneca" },
+        { text: later, author: "Seneca" },
+      ]);
+      assert.deepEqual(duplicates.map((duplicate) => duplicate.message), [
+        `quotes[1] repeats the wording of quotes[0] (${percent}% of the words are the same). Delete one entry from data/quotes.json.`,
+      ]);
+    }
+  });
+
+  it("keeps quotes that only share a turn of phrase", () => {
+    const duplicates = findQuoteDuplicates([
+      {
+        text: "It is not the man who has too little, but the man who craves more, that is poor.",
+        author: "Seneca",
+      },
+      {
+        text: "The invulnerable is not that which is never struck, but that which is never wounded.",
+        author: "Seneca",
+      },
+    ]);
+    assert.deepEqual(duplicates, []);
+  });
+});
+
 describe("data/quotes.json", () => {
   const quotes = JSON.parse(readFileSync(QUOTES_PATH, "utf8"));
   const label = (entry, i) => `quotes[${i}] (${entry.author}: "${entry.text}")`;
@@ -168,15 +230,11 @@ describe("data/quotes.json", () => {
   });
 
   it("has no duplicate quotes", () => {
-    const seen = new Map();
-    quotes.forEach((entry, i) => {
-      const key = entry.text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-      assert.ok(
-        !seen.has(key),
-        `${label(entry, i)} duplicates quotes[${seen.get(key)}]`,
-      );
-      seen.set(key, i);
-    });
+    const duplicates = findQuoteDuplicates(quotes);
+    assert.deepEqual(
+      duplicates.map((duplicate) => duplicate.message),
+      [],
+    );
   });
 
   it("has no invisible, control, or doubled whitespace characters", () => {

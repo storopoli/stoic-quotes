@@ -67,7 +67,8 @@ of objects:
 
 `npm test` checks that every entry has all six fields, stays within the length
 limit, names an author on the roster in `scripts/validate.mjs`, and that the
-file has no duplicates or invisible characters.
+file has no duplicates or invisible characters. Two wordings of the same line
+count as a duplicate when at least half their words are the same.
 
 ## Proposing a quote
 
