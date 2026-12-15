@@ -60,8 +60,7 @@ of objects:
 - `text`: the quote, at most 35 words.
 - `author`: who said it.
 - `work` and `locator`: where it is found, such as `Meditations` and `10.16`.
-  The site shows both below the author, alongside the translator, linked to
-  `url` when present.
+  The site shows both below the author.
 - `translator`: the translator and the year of publication, or one of the two
   own-translation labels above.
 - `url`: where the wording can be checked. For a public-domain translation this

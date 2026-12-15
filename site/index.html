@@ -6,7 +6,7 @@
     <!-- frame-ancestors is ignored in meta CSP; set it in an HTTP header if needed. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'sha256-mgwHdQjXPTOp969zVf1bCBZCMQQmyIHmE+UVMuWBMUo='; style-src 'self' 'sha256-fQsHZnOegTSFV8cX77RyqImy8RLSBTG417bOKgZo30Q=' 'sha256-6aQ5zu0gFktsMtYbA/syHBELhYqJhy7sK2S8tZWQAZo='; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-Rs6yqu1b78+PZMF80dUZAN+h34+JyBWVfkc+7/J1RpI='; style-src 'self' 'sha256-fQsHZnOegTSFV8cX77RyqImy8RLSBTG417bOKgZo30Q=' 'sha256-6aQ5zu0gFktsMtYbA/syHBELhYqJhy7sK2S8tZWQAZo='; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <title>Stoic Quotes</title>
     <meta
@@ -22,17 +22,6 @@
       content="Random quotes from Stoic philosophers — Marcus Aurelius, Seneca, Epictetus, and Zeno."
     />
     <meta property="og:url" content="https://stoic.storopoli.com/" />
-    <meta property="og:image" content="https://stoic.storopoli.com/screenshot.png" />
-    <meta property="og:image:width" content="754" />
-    <meta property="og:image:height" content="942" />
-    <meta property="og:image:alt" content="Stoic Quotes displaying a quote on a dark card with a New quote button and repository link" />
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Stoic Quotes" />
-    <meta
-      name="twitter:description"
-      content="Random quotes from Stoic philosophers — Marcus Aurelius, Seneca, Epictetus, and Zeno."
-    />
-    <link rel="canonical" href="https://stoic.storopoli.com/" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
@@ -59,7 +48,7 @@
         }
       </style>
     </noscript>
-    <script src="./app.js" defer></script>
+    <script src="./app.js"></script>
   </head>
   <body>
     <main
@@ -72,7 +61,12 @@
           id="quote-card"
           class="flex flex-col justify-self-center border border-accent bg-base-300 shadow-2xl mx-4 p-10 rounded-lg"
         >
-          <figure id="quote" class="text-center">
+          <figure
+            id="quote"
+            aria-live="polite"
+            aria-atomic="true"
+            class="text-center"
+          >
             <blockquote class="text-2xl font-semibold md:text-4xl">
               <p id="quote-text">{{FALLBACK_TEXT}}</p>
             </blockquote>
@@ -90,12 +84,13 @@
       <button
         id="refresh-btn"
         type="button"
-        class="mt-10 inline-flex min-h-11 items-center justify-center gap-2 rounded-sm border border-accent bg-base-300 px-5 py-2 text-white shadow-sm cursor-pointer hover:bg-accent/20 motion-safe:transition-colors motion-safe:active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        aria-label="Show another quote"
+        class="mt-10 inline-flex h-10 items-center justify-center rounded-sm border border-accent bg-base-300 px-4 text-white shadow-sm cursor-pointer hover:bg-accent/20 motion-safe:transition-colors motion-safe:active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <svg
           aria-hidden="true"
           focusable="false"
-          class="w-5 h-5 text-white"
+          class="w-6 h-6 text-white"
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
@@ -108,11 +103,10 @@
             d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"
           />
         </svg>
-        <span>New quote</span>
       </button>
 
       <a
-        class="mt-10 inline-flex items-center gap-1 rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        class="mt-10 inline-flex items-center gap-1 rounded-sm hover:text-accent motion-safe:transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         href="https://github.com/storopoli/stoic-quotes"
         target="_blank"
         rel="noopener noreferrer"
@@ -135,17 +129,8 @@
       </a>
     </main>
     <script>
-      function initStoicQuotes() {
-        if (typeof window.__stoicInit === "function") {
-          window.__stoicInit();
-        }
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initStoicQuotes, {
-          once: true,
-        });
-      } else {
-        initStoicQuotes();
+      if (typeof window.__stoicInit === "function") {
+        window.__stoicInit();
       }
     </script>
   </body>

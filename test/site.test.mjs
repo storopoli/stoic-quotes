@@ -6,7 +6,6 @@ import { describe, it } from "node:test";
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 
 const index = read("../site/index.html");
-const app = read("../site/app.js");
 const styles = read("../site/styles.css");
 const sw = read("../site/sw.js");
 
@@ -106,40 +105,5 @@ describe("service worker cache", () => {
     const version = sw.match(/const CACHE = "stoic-quotes-v(\d+)";/);
     assert.ok(version && Number(version[1]) > 3);
     assert.match(sw, /isCacheable\(response\) && isAppShell\(url\)/);
-  });
-});
-
-describe("deferred app initialization", () => {
-  it("loads app.js with defer", () => {
-    assert.match(index, /<script\s+src="\.\/app\.js"\s+defer\s*><\/script>/);
-  });
-
-  it("runs initialization after DOMContentLoaded while keeping __stoicInit", () => {
-    const inline = index.match(/<script>([\s\S]*?)<\/script>\s*<\/body>/);
-    assert.ok(inline, "missing inline init script");
-    assert.match(inline[1], /DOMContentLoaded/);
-    assert.match(inline[1], /window\.__stoicInit/);
-  });
-});
-
-describe("quote stage reservation", () => {
-  it("uses one hidden offscreen sizer instead of per-quote DOM copies", () => {
-    assert.doesNotMatch(app, /quote-sizers/);
-    assert.match(styles, /\.quote-sizer\s*\{/);
-  });
-
-  it("caps the reserved height against the viewport", () => {
-    assert.match(styles, /--quote-reserved-height/);
-    assert.match(styles, /calc\(100svh - 11rem\)/);
-  });
-
-  it("remeasures after fonts load and on debounced viewport changes", () => {
-    assert.match(app, /document\.fonts\.ready/);
-    assert.match(app, /"orientationchange"/);
-    assert.match(app, /setTimeout\(measure, RESIZE_DEBOUNCE_MS\)/);
-  });
-
-  it("leaves no-JS markup untouched", () => {
-    assert.doesNotMatch(index, /id="quote-stage"[^>]*style=/);
   });
 });

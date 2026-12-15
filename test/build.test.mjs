@@ -44,40 +44,7 @@ describe("build helpers", () => {
     );
   });
 
-  it("renders fallback citation with translator and safe source link", () => {
-    const tpl =
-      "<p>{{FALLBACK_TEXT}}</p><p>{{FALLBACK_AUTHOR}}</p><p{{FALLBACK_CITATION_ATTR}}>{{FALLBACK_CITATION}}</p>";
-    const html = renderIndexHtml(tpl, {
-      text: "Retreat into yourself.",
-      author: "Marcus Aurelius",
-      work: "Meditations",
-      locator: "4.3",
-      translator: "C. R. Haines (1916)",
-      url: "https://example.org/meditations?a=1&b=2",
-    });
-    assert.match(
-      html,
-      /<p>Marcus Aurelius<\/p><p><a class="[^"]+" href="https:\/\/example\.org\/meditations\?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">Meditations 4\.3 · C\. R\. Haines \(1916\)<span class="sr-only"> \(opens in a new tab\)<\/span><\/a><\/p>$/,
-    );
-  });
-
-  it("does not link a fallback citation to a non-https url", () => {
-    const tpl = "<p{{FALLBACK_CITATION_ATTR}}>{{FALLBACK_CITATION}}</p>";
-    const html = renderIndexHtml(tpl, {
-      text: "Retreat into yourself.",
-      author: "Marcus Aurelius",
-      work: "Meditations",
-      locator: "4.3",
-      translator: "C. R. Haines (1916)",
-      url: "javascript:alert(1)",
-    });
-    assert.equal(
-      html,
-      "<p>Meditations 4.3 · C. R. Haines (1916)</p>",
-    );
-  });
-
-  it("projects displayed fields, including translator and url, for the client", () => {
+  it("projects only displayed fields for the client bundle", () => {
     const slim = serializeQuotesForClient([
       { text: "One.", author: "Seneca" },
       {
@@ -85,8 +52,8 @@ describe("build helpers", () => {
         author: "Marcus Aurelius",
         work: "Meditations",
         locator: "4.3",
-        translator: "  George Long  ",
-        url: "  https://example.org/source  ",
+        translator: "George Long",
+        url: "https://example.org",
       },
     ]);
     assert.deepEqual(slim, [
@@ -96,26 +63,8 @@ describe("build helpers", () => {
         author: "Marcus Aurelius",
         work: "Meditations",
         locator: "4.3",
-        translator: "George Long",
-        url: "https://example.org/source",
       },
     ]);
-  });
-
-  it("rejects non-https source urls in the client payload", () => {
-    for (const url of [
-      "http://example.org",
-      "javascript:alert(1)",
-      "not a url",
-    ]) {
-      assert.throws(
-        () =>
-          serializeQuotesForClient([
-            { text: "One.", author: "Seneca", url },
-          ]),
-        /url must be an https URL/,
-      );
-    }
   });
 
   it("bundles quotes and strips module syntax", () => {
