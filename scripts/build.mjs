@@ -3,7 +3,7 @@ import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "no
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-import { formatCitation } from "../site/logic.js";
+import { formatCitation, normalizeHttpsUrl } from "../site/logic.js";
 import {
   findQuoteDuplicates,
   findRosterAuthorErrors,
@@ -27,6 +27,11 @@ const STATIC_ASSETS = [
   "fonts/satoshi-variable.woff2",
 ];
 
+const ROOT_ASSETS = ["screenshot.png"];
+
+const CITATION_LINK_CLASS =
+  "underline decoration-white/40 underline-offset-2 hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+
 /**
  * Escape text for safe interpolation inside HTML text nodes.
  *
@@ -45,16 +50,26 @@ export function escapeHtml(value) {
 /**
  * Project quote entries to the fields used at runtime.
  *
- * @param {Array<{ text: string, author: string, work?: string, locator?: string }>} quotes
+ * @param {Array<{ text: string, author: string, work?: string, locator?: string, translator?: string, url?: string }>} quotes
  */
 export function serializeQuotesForClient(quotes) {
-  return quotes.map((entry) => {
+  return quotes.map((entry, index) => {
     const slim = { text: entry.text, author: entry.author };
     if (typeof entry.work === "string" && entry.work.trim()) {
       slim.work = entry.work.trim();
       if (typeof entry.locator === "string" && entry.locator.trim()) {
         slim.locator = entry.locator.trim();
       }
+    }
+    if (typeof entry.translator === "string" && entry.translator.trim()) {
+      slim.translator = entry.translator.trim();
+    }
+    if (typeof entry.url === "string" && entry.url.trim()) {
+      const url = normalizeHttpsUrl(entry.url);
+      if (!url) {
+        throw new Error(`quotes[${index}].url must be an https URL`);
+      }
+      slim.url = url;
     }
     return slim;
   });
@@ -64,16 +79,24 @@ export function serializeQuotesForClient(quotes) {
  * Render index.html with a build-time fallback quote for no-JS visitors.
  *
  * @param {string} template
- * @param {{ text: string, author: string, work?: string, locator?: string }} fallbackQuote
+ * @param {{ text: string, author: string, work?: string, locator?: string, translator?: string, url?: string }} fallbackQuote
  * @returns {string}
  */
 export function renderIndexHtml(template, fallbackQuote) {
   const citation = formatCitation(fallbackQuote);
+  let citationHtml = "";
+  if (citation) {
+    const sourceUrl = normalizeHttpsUrl(fallbackQuote.url);
+    const escapedCitation = escapeHtml(citation);
+    citationHtml = sourceUrl
+      ? `<a class="${CITATION_LINK_CLASS}" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapedCitation}<span class="sr-only"> (opens in a new tab)</span></a>`
+      : escapedCitation;
+  }
   return template
-    .replaceAll("{{FALLBACK_TEXT}}", escapeHtml(fallbackQuote.text))
-    .replaceAll("{{FALLBACK_AUTHOR}}", escapeHtml(fallbackQuote.author))
-    .replaceAll("{{FALLBACK_CITATION}}", escapeHtml(citation))
-    .replaceAll("{{FALLBACK_CITATION_ATTR}}", citation ? "" : " hidden");
+    .replaceAll("{{FALLBACK_TEXT}}", () => escapeHtml(fallbackQuote.text))
+    .replaceAll("{{FALLBACK_AUTHOR}}", () => escapeHtml(fallbackQuote.author))
+    .replaceAll("{{FALLBACK_CITATION}}", () => citationHtml)
+    .replaceAll("{{FALLBACK_CITATION_ATTR}}", () => (citation ? "" : " hidden"));
 }
 
 /**
@@ -139,6 +162,9 @@ export function build() {
     const destination = resolve(DIST_DIR, filename);
     mkdirSync(dirname(destination), { recursive: true });
     copyFileSync(resolve(SITE_DIR, filename), destination);
+  }
+  for (const filename of ROOT_ASSETS) {
+    copyFileSync(resolve(ROOT, filename), resolve(DIST_DIR, filename));
   }
 }
 
