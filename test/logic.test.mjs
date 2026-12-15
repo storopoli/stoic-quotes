@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { formatCitation, pickNextIndex } from "../site/logic.js";
+import {
+  formatCitation,
+  normalizeHttpsUrl,
+  pickNextIndex,
+} from "../site/logic.js";
 
 describe("pickNextIndex", () => {
   it("throws when count is not a positive integer", () => {
@@ -66,17 +70,53 @@ describe("formatCitation", () => {
     );
   });
 
-  it("formats work and locator together", () => {
+  it("formats work, locator, and translator together", () => {
     assert.equal(
       formatCitation({
         text: "Retreat into yourself.",
         author: "Marcus Aurelius",
         work: "Meditations",
         locator: "4.3",
-        translator: "George Long",
+        translator: "  C. R. Haines (1916)  ",
         url: "https://example.org/meditations",
+      }),
+      "Meditations 4.3 · C. R. Haines (1916)",
+    );
+  });
+
+  it("omits a blank translator and ignores translator without work", () => {
+    assert.equal(
+      formatCitation({
+        work: "Meditations",
+        locator: "4.3",
+        translator: "   ",
       }),
       "Meditations 4.3",
     );
+    assert.equal(formatCitation({ translator: "C. R. Haines (1916)" }), "");
+  });
+});
+
+describe("normalizeHttpsUrl", () => {
+  it("returns trimmed https urls", () => {
+    assert.equal(
+      normalizeHttpsUrl("  https://example.org/meditations?q=1  "),
+      "https://example.org/meditations?q=1",
+    );
+  });
+
+  it("rejects missing, malformed, and non-https urls", () => {
+    for (const value of [
+      null,
+      undefined,
+      "",
+      "   ",
+      "http://example.org",
+      "javascript:alert(1)",
+      "data:text/html,hi",
+      "not a url",
+    ]) {
+      assert.equal(normalizeHttpsUrl(value), "");
+    }
   });
 });

@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "./index.html";
+@source "./app.js";
 
 @theme {
   --color-base-100: oklch(25.33% 0.016 252.42);

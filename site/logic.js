@@ -26,10 +26,32 @@ export function pickNextIndex(
 }
 
 /**
- * Format an optional citation line from `work` and `locator`.
+ * Return a trimmed https URL, or an empty string when the value is missing,
+ * blank, malformed, or uses any other scheme.
+ *
+ * @param {unknown} value
+ * @returns {string}
+ */
+export function normalizeHttpsUrl(value) {
+  if (typeof value !== "string") {
+    return "";
+  }
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return "";
+  }
+  try {
+    return new URL(trimmed).protocol === "https:" ? trimmed : "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Format an optional citation line from `work`, `locator`, and `translator`.
  * Returns an empty string when `work` is absent or blank.
  *
- * @param {{ work?: string, locator?: string } | null | undefined} entry
+ * @param {{ work?: string, locator?: string, translator?: string } | null | undefined} entry
  * @returns {string}
  */
 export function formatCitation(entry) {
@@ -41,5 +63,11 @@ export function formatCitation(entry) {
     return "";
   }
   const locator = typeof entry.locator === "string" ? entry.locator.trim() : "";
-  return locator ? `${work} ${locator}` : work;
+  let citation = locator ? `${work} ${locator}` : work;
+  const translator =
+    typeof entry.translator === "string" ? entry.translator.trim() : "";
+  if (translator) {
+    citation += ` · ${translator}`;
+  }
+  return citation;
 }
