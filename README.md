@@ -7,7 +7,8 @@ A static web page and installable PWA that displays a random quote from a
 short, curated roster of Stoic quotes, live at
 [stoic.storopoli.com](https://stoic.storopoli.com). Built with plain HTML,
 vanilla JavaScript, and [Tailwind CSS](https://tailwindcss.com/) using the
-[Satoshi](https://www.fontshare.com/fonts/satoshi) typeface.
+[Satoshi](https://www.fontshare.com/fonts/satoshi) typeface by Indian Type
+Foundry, self-hosted under `site/fonts/`.
 
 <!-- markdownlint-disable MD033 -->
 <div align="center">
