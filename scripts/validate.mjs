@@ -1,5 +1,30 @@
 export const OPTIONAL_STRING_FIELDS = ["work", "locator", "translator", "url"];
 
+export const ROSTER_AUTHORS = [
+  "Marcus Aurelius",
+  "Epictetus",
+  "Seneca",
+  "Zeno of Citium",
+  "Hecato of Rhodes",
+  "Musonius Rufus",
+];
+
+export function findRosterAuthorErrors(quotes) {
+  const roster = ROSTER_AUTHORS.join(", ");
+  const errors = [];
+  for (let i = 0; i < quotes.length; i += 1) {
+    const author = quotes[i].author;
+    if (ROSTER_AUTHORS.includes(author)) continue;
+    errors.push({
+      i,
+      message:
+        `quotes[${i}] author "${author}" is not on the roster (${roster}). ` +
+        `Add the name to ROSTER_AUTHORS in scripts/validate.mjs only if the line is theirs and they are a Stoic.`,
+    });
+  }
+  return errors;
+}
+
 /**
  * Structurally validate parsed quotes data.
  * Throws an Error describing the first invalid value.

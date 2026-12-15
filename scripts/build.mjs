@@ -4,7 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { formatCitation } from "../site/logic.js";
-import { validateQuotes } from "./validate.mjs";
+import { findRosterAuthorErrors, validateQuotes } from "./validate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_DIR = resolve(ROOT, "site");
@@ -88,6 +88,10 @@ export function bundleAppJs(quotes, logicSource, appSource) {
 
 export function build() {
   const quotes = validateQuotes(JSON.parse(readFileSync(QUOTES_PATH, "utf8")));
+  const authors = findRosterAuthorErrors(quotes);
+  if (authors.length > 0) {
+    throw new Error(authors[0].message);
+  }
 
   rmSync(DIST_DIR, { recursive: true, force: true });
   mkdirSync(DIST_DIR, { recursive: true });

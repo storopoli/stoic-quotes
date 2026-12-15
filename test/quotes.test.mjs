@@ -4,7 +4,12 @@ import { dirname, resolve } from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
-import { OPTIONAL_STRING_FIELDS, validateQuotes } from "../scripts/validate.mjs";
+import {
+  findRosterAuthorErrors,
+  OPTIONAL_STRING_FIELDS,
+  ROSTER_AUTHORS,
+  validateQuotes,
+} from "../scripts/validate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const QUOTES_PATH = resolve(ROOT, "data/quotes.json");
@@ -84,6 +89,35 @@ describe("validateQuotes", () => {
   });
 });
 
+describe("findRosterAuthorErrors", () => {
+  it("rejects Diogenes and Plato, the non-Stoics cut from the old roster", () => {
+    const errors = findRosterAuthorErrors([
+      {
+        text: "I am not an Athenian or a Greek, but a citizen of the world.",
+        author: "Diogenes",
+      },
+      {
+        text: "Love is born into every human being.",
+        author: "Plato",
+      },
+    ]);
+    assert.deepEqual(
+      errors.map((error) => error.message),
+      [
+        'quotes[0] author "Diogenes" is not on the roster (Marcus Aurelius, Epictetus, Seneca, Zeno of Citium, Hecato of Rhodes, Musonius Rufus). Add the name to ROSTER_AUTHORS in scripts/validate.mjs only if the line is theirs and they are a Stoic.',
+        'quotes[1] author "Plato" is not on the roster (Marcus Aurelius, Epictetus, Seneca, Zeno of Citium, Hecato of Rhodes, Musonius Rufus). Add the name to ROSTER_AUTHORS in scripts/validate.mjs only if the line is theirs and they are a Stoic.',
+      ],
+    );
+  });
+
+  it("accepts every author on the roster", () => {
+    const errors = findRosterAuthorErrors(
+      ROSTER_AUTHORS.map((author) => ({ text: "A line.", author })),
+    );
+    assert.deepEqual(errors, []);
+  });
+});
+
 describe("data/quotes.json", () => {
   const quotes = JSON.parse(readFileSync(QUOTES_PATH, "utf8"));
   const label = (entry, i) => `quotes[${i}] (${entry.author}: "${entry.text}")`;
@@ -100,6 +134,14 @@ describe("data/quotes.json", () => {
         assert.ok(known.has(key), `${label(entry, i)} has unknown field "${key}"`);
       }
     });
+  });
+
+  it("attributes every quote to an author on the roster", () => {
+    const errors = findRosterAuthorErrors(quotes);
+    assert.deepEqual(
+      errors.map((error) => error.message),
+      [],
+    );
   });
 
   it("cites a primary source for every quote", () => {

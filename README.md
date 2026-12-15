@@ -66,7 +66,8 @@ of objects:
   is that translation; for an own translation it is the Greek or Latin text.
 
 `npm test` checks that every entry has all six fields, stays within the length
-limit, and that the file has no duplicates or invisible characters.
+limit, names an author on the roster in `scripts/validate.mjs`, and that the
+file has no duplicates or invisible characters.
 
 ## Proposing a quote
 
