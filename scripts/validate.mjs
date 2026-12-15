@@ -1,5 +1,3 @@
-import { normalizeHttpsUrl } from "../site/logic.js";
-
 export const OPTIONAL_STRING_FIELDS = ["work", "locator", "translator", "url"];
 
 export const ROSTER_AUTHORS = [
@@ -126,14 +124,6 @@ export function validateQuotes(quotes) {
           throw new Error(`quotes[${i}].${field} must be a string when present`);
         }
       }
-    }
-
-    if (
-      typeof entry.url === "string" &&
-      entry.url.trim() &&
-      !normalizeHttpsUrl(entry.url)
-    ) {
-      throw new Error(`quotes[${i}].url must be an https URL`);
     }
   }
 

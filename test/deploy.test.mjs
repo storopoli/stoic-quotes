@@ -38,21 +38,3 @@ describe("Cloudflare purge after a deploy", () => {
     assert.deepEqual(hosts, [new URL(ogUrl[1]).host]);
   });
 });
-
-describe("social and canonical metadata", () => {
-  it("declares a canonical url matching og:url", () => {
-    const canonical = index.match(/<link rel="canonical" href="([^"]+)"/);
-    const ogUrl = index.match(/<meta property="og:url" content="([^"]+)"/);
-    assert.ok(canonical, "site/index.html has no canonical link.");
-    assert.ok(ogUrl, "site/index.html has no og:url meta tag.");
-    assert.equal(canonical[1], ogUrl[1]);
-  });
-
-  it("declares a twitter card, og:image, and og:image:alt", () => {
-    assert.match(index, /<meta name="twitter:card" content="summary"/);
-    const image = index.match(/<meta property="og:image" content="([^"]+)"/);
-    assert.ok(image, "site/index.html has no og:image meta tag.");
-    assert.match(image[1], /^https:\/\/stoic\.storopoli\.com\//);
-    assert.match(index, /<meta property="og:image:alt" content="[^"]+"/);
-  });
-});

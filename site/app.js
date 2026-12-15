@@ -1,50 +1,19 @@
-import { formatCitation, normalizeHttpsUrl, pickNextIndex } from "./logic.js";
-
-const CITATION_LINK_CLASS =
-  "underline decoration-white/40 underline-offset-2 hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+import { formatCitation, pickNextIndex } from "./logic.js";
 
 function findParts(root) {
   return {
-    live: root.querySelector("figure"),
     text: root.querySelector("#quote-text"),
     author: root.querySelector("#quote-author"),
     citation: root.querySelector("#quote-citation"),
   };
 }
 
-function renderCitation(entry, citationEl) {
-  const citation = formatCitation(entry);
-  citationEl.hidden = !citation;
-  citationEl.replaceChildren();
-  if (!citation) {
-    return;
-  }
-
-  const sourceUrl = normalizeHttpsUrl(entry.url);
-  if (!sourceUrl) {
-    citationEl.textContent = citation;
-    return;
-  }
-
-  const link = document.createElement("a");
-  link.href = sourceUrl;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.className = CITATION_LINK_CLASS;
-  link.textContent = citation;
-
-  const newTab = document.createElement("span");
-  newTab.className = "sr-only";
-  newTab.textContent = " (opens in a new tab)";
-  link.append(newTab);
-
-  citationEl.append(link);
-}
-
 function renderQuote(entry, els) {
   els.text.textContent = entry.text;
   els.author.textContent = entry.author;
-  renderCitation(entry, els.citation);
+  const citation = formatCitation(entry);
+  els.citation.textContent = citation;
+  els.citation.hidden = !citation;
 }
 
 /**
@@ -86,13 +55,6 @@ function init(quotes) {
   }
   let currentIndex = pickNextIndex(quotes.length, null);
   renderQuote(quotes[currentIndex], els);
-
-  // Enable live announcements only after the initial render, so loading the
-  // page does not make screen readers announce the fallback quote twice.
-  if (els.live) {
-    els.live.setAttribute("aria-live", "polite");
-    els.live.setAttribute("aria-atomic", "true");
-  }
 
   if (button) {
     button.addEventListener("click", () => {

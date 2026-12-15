@@ -1,6 +1,5 @@
 @import "tailwindcss" source(none);
 @source "./index.html";
-@source "./app.js";
 
 /* Satoshi by Indian Type Foundry, self-hosted from Fontshare (fontshare.com/fonts/satoshi). */
 @font-face {

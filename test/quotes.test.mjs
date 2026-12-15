@@ -58,20 +58,6 @@ describe("validateQuotes", () => {
     );
   });
 
-  it("rejects non-https source urls", () => {
-    for (const url of [
-      "http://example.org",
-      "javascript:alert(1)",
-      "not a url",
-    ]) {
-      assert.throws(
-        () =>
-          validateQuotes([{ text: "Quote.", author: "Seneca", url }]),
-        /url must be an https URL/,
-      );
-    }
-  });
-
   it("rejects non-string optional fields", () => {
     assert.throws(
       () =>
