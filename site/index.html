@@ -6,7 +6,7 @@
     <!-- frame-ancestors is ignored in meta CSP; set it in an HTTP header if needed. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'sha256-Rs6yqu1b78+PZMF80dUZAN+h34+JyBWVfkc+7/J1RpI='; style-src 'self' 'sha256-fQsHZnOegTSFV8cX77RyqImy8RLSBTG417bOKgZo30Q=' 'sha256-6aQ5zu0gFktsMtYbA/syHBELhYqJhy7sK2S8tZWQAZo='; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-mgwHdQjXPTOp969zVf1bCBZCMQQmyIHmE+UVMuWBMUo='; style-src 'self' 'sha256-fQsHZnOegTSFV8cX77RyqImy8RLSBTG417bOKgZo30Q=' 'sha256-6aQ5zu0gFktsMtYbA/syHBELhYqJhy7sK2S8tZWQAZo='; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <title>Stoic Quotes</title>
     <meta
@@ -59,7 +59,7 @@
         }
       </style>
     </noscript>
-    <script src="./app.js"></script>
+    <script src="./app.js" defer></script>
   </head>
   <body>
     <main
@@ -135,8 +135,17 @@
       </a>
     </main>
     <script>
-      if (typeof window.__stoicInit === "function") {
-        window.__stoicInit();
+      function initStoicQuotes() {
+        if (typeof window.__stoicInit === "function") {
+          window.__stoicInit();
+        }
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initStoicQuotes, {
+          once: true,
+        });
+      } else {
+        initStoicQuotes();
       }
     </script>
   </body>
