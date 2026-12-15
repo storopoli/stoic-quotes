@@ -25,6 +25,66 @@ export function findRosterAuthorErrors(quotes) {
   return errors;
 }
 
+const NEAR_DUPLICATE_TOKEN_OVERLAP = 0.5;
+
+function quoteKey(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function tokenSet(text) {
+  return new Set(quoteKey(text).split(" ").filter(Boolean));
+}
+
+function tokenOverlap(left, right) {
+  let shared = 0;
+  for (const token of left) {
+    if (right.has(token)) shared += 1;
+  }
+  const union = left.size + right.size - shared;
+  return union === 0 ? 0 : shared / union;
+}
+
+export function findQuoteDuplicates(quotes) {
+  const errors = [];
+  const seen = new Map();
+  const sets = quotes.map((entry) => tokenSet(entry.text));
+
+  for (let i = 0; i < quotes.length; i += 1) {
+    const key = quoteKey(quotes[i].text);
+    if (seen.has(key)) {
+      const earlier = seen.get(key);
+      errors.push({
+        i,
+        earlier,
+        message:
+          `quotes[${i}] repeats quotes[${earlier}]. ` +
+          `Delete one entry from data/quotes.json.`,
+      });
+    } else {
+      seen.set(key, i);
+    }
+  }
+
+  for (let i = 0; i < quotes.length; i += 1) {
+    for (let j = i + 1; j < quotes.length; j += 1) {
+      if (quoteKey(quotes[i].text) === quoteKey(quotes[j].text)) continue;
+      const score = tokenOverlap(sets[i], sets[j]);
+      if (score < NEAR_DUPLICATE_TOKEN_OVERLAP) continue;
+      const percent = Math.round(score * 100);
+      errors.push({
+        i: j,
+        earlier: i,
+        message:
+          `quotes[${j}] repeats the wording of quotes[${i}] ` +
+          `(${percent}% of the words are the same). ` +
+          `Delete one entry from data/quotes.json.`,
+      });
+    }
+  }
+
+  return errors;
+}
+
 /**
  * Structurally validate parsed quotes data.
  * Throws an Error describing the first invalid value.

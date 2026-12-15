@@ -4,7 +4,11 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { formatCitation } from "../site/logic.js";
-import { findRosterAuthorErrors, validateQuotes } from "./validate.mjs";
+import {
+  findQuoteDuplicates,
+  findRosterAuthorErrors,
+  validateQuotes,
+} from "./validate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE_DIR = resolve(ROOT, "site");
@@ -91,6 +95,10 @@ export function build() {
   const authors = findRosterAuthorErrors(quotes);
   if (authors.length > 0) {
     throw new Error(authors[0].message);
+  }
+  const duplicates = findQuoteDuplicates(quotes);
+  if (duplicates.length > 0) {
+    throw new Error(duplicates[0].message);
   }
 
   rmSync(DIST_DIR, { recursive: true, force: true });
